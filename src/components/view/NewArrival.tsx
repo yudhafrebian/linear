@@ -6,6 +6,7 @@ import Image from "next/image";
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
 import { Toggle } from "../ui/toggle";
 import { Heart, Star } from "lucide-react";
+import { ScrollArea, ScrollBar } from "../ui/scroll-area";
 
 const NewArrivalSection = () => {
   return (
@@ -39,22 +40,25 @@ const NewArrivalSection = () => {
               />
             </div>
             <div className="p-1 md:p-2">
-              <div className="flex justify-between">
-                <RadioGroup
-                  defaultValue={item.color[0]?.name}
-                  className="flex items-center gap-2 max-w-2/3 md:max-w-full p-1 overflow-hidden"
-                >
-                  {item.color.map((color) => (
-                    <RadioGroupItem
-                      key={color.name}
-                      value={color.name}
-                      aria-label={color.name}
-                      title={color.name}
-                      className="size-3 border-zinc-400 data-[state=checked]:ring-2 data-[state=checked]:ring-black data-[state=checked]:ring-offset-2 md:size-5"
-                      style={{ backgroundColor: color.hex }}
-                    />
-                  ))}
-                </RadioGroup>
+              <div className="flex justify-between  ">
+                <ScrollArea className="max-w-2/3 md:max-w-full overflow-hidden [&>div>div]:block!">
+                  <RadioGroup
+                    defaultValue={item.color[0]?.name}
+                    className="flex items-center gap-2 p-2 "
+                  >
+                    {item.color.map((color) => (
+                      <RadioGroupItem
+                        key={color.name}
+                        value={color.name}
+                        aria-label={color.name}
+                        title={color.name}
+                        className="size-5 border-zinc-400 data-[state=checked]:ring-2 data-[state=checked]:ring-black data-[state=checked]:ring-offset-2 md:size-5 [&_span]:hidden"
+                        style={{ backgroundColor: color.hex }}
+                      />
+                    ))}
+                    <ScrollBar orientation="horizontal" className="hidden"/>
+                  </RadioGroup>
+                </ScrollArea>
                 <Toggle
                   variant={"ghost"}
                   size={"lg"}
@@ -64,13 +68,16 @@ const NewArrivalSection = () => {
                 </Toggle>
               </div>
 
-              <p className="mt-1 md:mt-4 text-xs md:text-sm text-muted-foreground">{item.sex}, {item.size}</p>
+              <p className="mt-1 md:mt-4 text-xs md:text-sm text-muted-foreground">
+                {item.sex}, {item.size}
+              </p>
               <p className="text-sm md:text-lg my-1">{item.name}</p>
               <p className="text-lg md:text-2xl font-bold">{item.price}</p>
               <div className="flex items-center gap-1 mt-4">
-                <Star className="fill-foreground w-3.5 h-3.5 md:w-4.5 md:h-4.5"  />
+                <Star className="fill-foreground w-3.5 h-3.5 md:w-4.5 md:h-4.5" />
                 <p className="text-sm md:text-base">
-                  {item.rating} <span className="text-xs">({item.ratingCount})</span>
+                  {item.rating}{" "}
+                  <span className="text-xs">({item.ratingCount})</span>
                 </p>
               </div>
             </div>

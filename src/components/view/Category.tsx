@@ -59,7 +59,7 @@ const CategorySection = () => {
               fill
               sizes="(min-width: 1280px) 352px, (min-width: 1024px) 30vw, 45vw"
               quality={70}
-              className="object-cover transition duration-300 group-hover:brightness-75"
+              className="object-cover transition duration-300 group-hover:scale-105 group-hover:brightness-75 group-active:scale-105 group-active:brightness-75"
             />
             <p className="absolute inset-0 flex items-center justify-center text-3xl font-bold text-white sm:text-4xl">
               {category.name}
