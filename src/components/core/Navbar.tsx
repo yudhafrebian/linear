@@ -67,10 +67,10 @@ const Navbar = () => {
               <Search />
             </InputGroupAddon>
           </InputGroup>
-          <Button size={"icon-lg"} variant={"ghost"} className="hidden md:flex">
+          <Button aria-label="Open shopping cart" size={"icon-lg"} variant={"ghost"} className="hidden md:flex">
             <ShoppingBag />
           </Button>
-          <Button size={"icon-lg"} variant={"ghost"} className="hidden md:flex">
+          <Button aria-label="Open user account" size={"icon-lg"} variant={"ghost"} className="hidden md:flex">
             <User />
           </Button>
           <Button
@@ -78,6 +78,7 @@ const Navbar = () => {
             size={"icon-lg"}
             variant={"ghost"}
             className="flex md:hidden"
+            aria-label="Open navigation menu"
           >
             <Menu />
           </Button>
