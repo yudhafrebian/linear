@@ -4,6 +4,8 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/core/Navbar";
 import Footer from "@/components/core/Footer";
+import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Analytics } from "@vercel/analytics/next";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -86,6 +88,8 @@ export default function RootLayout({
         inter.variable
       )}
     >
+      <SpeedInsights />
+      <Analytics />
       <body className="min-h-full flex flex-col">
         <Navbar />
         {children}
