@@ -88,12 +88,12 @@ export default function RootLayout({
         inter.variable
       )}
     >
-      <SpeedInsights />
-      <Analytics />
       <body className="min-h-full flex flex-col">
         <Navbar />
         {children}
         <Footer />
+        <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );
